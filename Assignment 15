@@ -1,0 +1,39 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main()
+{
+    string data;
+
+    // Create a file and write data
+    ofstream fout("document.txt", ios::out);
+
+    fout << "Hello, this is a document.";
+    fout.close();
+
+    cout << "File Created Successfully!\n";
+
+    // Update the file by appending data
+    ofstream fout2("document.txt", ios::app);
+
+    fout2 << "\nThis is updated content.";
+    fout2.close();
+
+    cout << "File Updated Successfully!\n";
+
+    // Read the file
+    ifstream fin("document.txt", ios::in);
+
+    cout << "\nFile Contents:\n";
+
+    while (getline(fin, data))
+    {
+        cout << data << endl;
+    }
+
+    fin.close();
+
+    return 0;
+}
